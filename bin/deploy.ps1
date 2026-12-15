@@ -62,6 +62,14 @@ try {
     if ($item.PSIsContainer) { $cmds += "put -r `"$($item.Name)`"" }
     else                     { $cmds += "put `"$($item.Name)`"" }
   }
+  # sftp de Windows deja las carpetas sin permiso de lectura para el servidor web
+  # (da 403 Forbidden). Se fijan permisos: carpetas 755, ficheros 644.
+  foreach ($item in Get-ChildItem -LiteralPath $tmp -Recurse) {
+    $rel = $item.FullName.Substring($tmp.Length + 1).Replace('\', '/')
+    if ($rel.StartsWith(".")) { continue }
+    if ($item.PSIsContainer) { $cmds += "chmod 755 `"$rel`"" }
+    else                     { $cmds += "chmod 644 `"$rel`"" }
+  }
   $cmds += "bye"
   $batch = Join-Path $tmp ".sftp-batch.txt"
   [IO.File]::WriteAllLines($batch, $cmds)   # UTF-8 sin BOM
