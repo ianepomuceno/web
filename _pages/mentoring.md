@@ -19,6 +19,7 @@ nav_order: 7
 ### Ongoing PhD Supervision
   - Title: "Generative models for synthetic data in the clinical domain". Halal Ahmed.
   - Title: "Sistema multimodal de predicción de diagnóstico clínico en la población andaluza". Laura Alejos.
+  - Title: "Machine Learning para la Predicción Temprana de Enfermedades a partir de Historias Clínicas Electrónicas". Victor Manuel de la Oliva Roque.
 
 
 
