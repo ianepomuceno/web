@@ -1,6 +1,6 @@
 ---
 layout: post
-daste: 2025-11-01 12:00:00
+date: 2025-11-01 12:00:00
 inline: true
 related_posts: false
 ---
